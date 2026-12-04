@@ -3,7 +3,10 @@ import { streamCoral, buildModels, BASE_URL } from "../index";
 import models from "../models.json";
 import patches from "../patch.json";
 const catalog = buildModels(models as any, [], patches as any);
-const model = (api = "openai-responses", id = catalog[0].id) => ({...catalog.find(m=>m.id === id)!, provider:"coralbricks", baseUrl:BASE_URL, api});
+// The default model for the generic stream tests: DeepSeek Standard takes images and
+// the full effort ladder, so every path below applies to it.
+const DEFAULT_ID = "deepseek-v4.1-flash";
+const model = (api = "openai-responses", id = DEFAULT_ID) => ({...catalog.find(m=>m.id === id)!, provider:"coralbricks", baseUrl:BASE_URL, api});
 const user = {role:"user", content:"Hello", timestamp:1};
 function sse(events: object[]) {
   return new Response(events.map(e => `data: ${JSON.stringify(e)}\n\n`).join(""), {headers:{"content-type":"text/event-stream"}});
@@ -37,8 +40,13 @@ describe("native Responses stream", () => {
     expect(p.types).toEqual(["start","text_start","text_delta","text_end","done"]);
     expect(p.result.api).toBe("openai-responses");
   });
+  // Ergo has one effort level (high); every other level clamps onto it.
+  const ONE_RUNG = new Set(["amazon-ergo-1.0-value"]);
   it.each(catalog.map(m=>m.id))("maps reasoning off/low/max and clamped medium for %s", async (id) => {
-    for (const [reasoning,effort] of [["off","none"],["low","low"],["max","max"],["medium","high"]]) {
+    const ladder = ONE_RUNG.has(id)
+      ? [["off","none"],["low","high"],["max","high"],["medium","high"]]
+      : [["off","none"],["low","low"],["max","max"],["medium","high"]];
+    for (const [reasoning,effort] of ladder) {
       const p = await probe(model("openai-responses",id), undefined, {reasoning,maxTokens:128});
       expect(p.payload.reasoning.effort).toBe(effort);
       expect(p.payload.max_output_tokens).toBe(128);

@@ -201,8 +201,10 @@ describe("mergeWithEmbedded (live vs curated)", () => {
     // buildModels; mergeWithEmbedded only proves the embedded curation wins here.
     const merged = mergeWithEmbedded([live], modelsData as any);
     const deepseek = merged.find((m) => m.id === "deepseek-v4.1-flash-fast")!;
-    // cache_write_per_m (2) is on top of input (5): a written token costs 7.
-    expect(deepseek.cost).toEqual({ input: 5, output: 20, cacheRead: 0, cacheWrite: 7 });
+    // cache_write_per_m (2) is on top of input (5): a written token costs 7. The live
+    // row reports no cached-input rate (0), so the embedded one is kept.
+    const embeddedFast = (modelsData as any[]).find((m) => m.id === "deepseek-v4.1-flash-fast");
+    expect(deepseek.cost).toEqual({ input: 5, output: 20, cacheRead: embeddedFast.cost.cacheRead, cacheWrite: 7 });
     expect(deepseek.input).toEqual(["text", "image"]);
   });
 
@@ -212,7 +214,9 @@ describe("mergeWithEmbedded (live vs curated)", () => {
     expect(live.cost.cacheWrite).toBe(0);
     // The embedded row (models.json, synced from /v1/models) supplies it.
     const merged = buildModels(mergeWithEmbedded([live], modelsData as any), [], patchData as any);
-    expect(merged.find((m) => m.id === "deepseek-v4.1-flash-fast")!.cost.cacheWrite).toBe(0.09);
+    const embeddedFast = (modelsData as any[]).find((m) => m.id === "deepseek-v4.1-flash-fast");
+    expect(embeddedFast.cost.cacheWrite).toBeGreaterThan(0);
+    expect(merged.find((m) => m.id === "deepseek-v4.1-flash-fast")!.cost.cacheWrite).toBe(embeddedFast.cost.cacheWrite);
   });
 
   it("appends embedded-only models (delisted from live)", () => {
@@ -267,14 +271,16 @@ describe("embedded model catalog invariants", () => {
     }
   });
 
-  it("offers the canonical DeepSeek slugs", () => {
+  it("offers the canonical model slugs", () => {
     // models.json mirrors the per-key /v1/models set. Coral stopped serving the
     // hidden -fp4 twins on 2026-10-12 and retired glm-5.3-fast on 2026-10-19,
-    // and on 2026-10-22 began serving the Standard tier next to -fast…
-    expect(models.map((m) => m.id).sort()).toEqual(["deepseek-v4.1-flash", "deepseek-v4.1-flash-fast"]);
+    // began serving the Standard tier next to -fast on 2026-10-22, then added the
+    // Value tier and Amazon Ergo 1.0 Value (2026-12-03)…
+    const served = ["amazon-ergo-1.0-value", "deepseek-v4.1-flash", "deepseek-v4.1-flash-fast", "deepseek-v4.1-flash-value"];
+    expect(models.map((m) => m.id).sort()).toEqual(served);
     // …and the provider catalog (what pi's /model lists) is exactly that.
     const effective = buildModels(models as any, customModelsData as any, patchData as any);
-    expect(effective.map((m) => m.id).sort()).toEqual(["deepseek-v4.1-flash", "deepseek-v4.1-flash-fast"]);
+    expect(effective.map((m) => m.id).sort()).toEqual(served);
     expect(effective.every((m) => (m as { hidden?: boolean }).hidden === undefined)).toBe(true);
   });
 

@@ -294,8 +294,8 @@ function toCost(pricing: any): JsonModel["cost"] {
 
 /**
  * Transform a Coral /v1/models row. Coral reports per-million USD pricing
- * (input_per_m / output_per_m / cached_input_per_m — cached reads are $0 on
- * every model — and cache_write_per_m, the cache write ON TOP of input for a
+ * (input_per_m / output_per_m / cached_input_per_m — the cached-read rate —
+ * and cache_write_per_m, the cache write ON TOP of input for a
  * prompt token written to the cache), context_length, and supports_image_input.
  * pi's cacheWrite is the full price of a written token: input + cache_write_per_m.
  * An organization enabled for Cache-optimized also gets `pricing_plans.cache_optimized`
@@ -373,9 +373,8 @@ function mergeWithEmbedded(liveModels: JsonModel[], embeddedModels: JsonModel[])
     if (embedded) {
       // Self-heal: live API pricing is authoritative field-by-field. Prefer the
       // live cost when the API reports it (non-zero); fall back to embedded when
-      // the API is silent (0). Coral reports cached_input_per_m as 0 because
-      // cached reads are free, which matches the curated cacheRead: 0. A row
-      // without a cache-write rate reports 0, which keeps the embedded one.
+      // the API is silent (0): a row without a cached-input or cache-write
+      // rate reports 0, which keeps the embedded one.
       // Curation (reasoning/input/compat/name/thinkingLevelMap/maxTokens) still wins via ...embedded.
       result.push({
         ...liveModel,
