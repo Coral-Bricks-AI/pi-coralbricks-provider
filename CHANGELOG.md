@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.47
+
+- Curate DeepSeek V4.1 Flash Value (`deepseek-v4.1-flash-value`) and Amazon Ergo 1.0 Value (`amazon-ergo-1.0-value`), which the catalog sync added without reasoning controls. DeepSeek Value takes the same effort levels and image input as Standard and Fast. Ergo reasons by default and has one effort level: `off` turns reasoning off, and every other level sends `high`. It takes text input only.
+- Fix the release check that blocked 1.0.44 to 1.0.46: tests pinned the old catalog and the old free cached-read pricing.
+
 ## 1.0.42
 
 - Curate both DeepSeek V4.1 Flash tiers: Fast (`deepseek-v4.1-flash-fast`) and Standard (`deepseek-v4.1-flash`) now have distinct display names, image input, and the same supported reasoning-effort controls.
