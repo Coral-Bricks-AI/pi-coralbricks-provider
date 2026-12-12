@@ -17,6 +17,12 @@
     "cacheRead": 0.029,
     "cacheWrite": 0.29
   },
+  "deepseek-v4.1-flash-abliterated-value": {
+    "input": 0.1,
+    "output": 0.4,
+    "cacheRead": 0.013,
+    "cacheWrite": 0.1
+  },
   "deepseek-v4.1-flash-fast": {
     "input": 0.45,
     "output": 1.8,
