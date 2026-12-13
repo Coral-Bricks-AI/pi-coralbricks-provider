@@ -275,8 +275,9 @@ describe("embedded model catalog invariants", () => {
     // models.json mirrors the per-key /v1/models set. Coral stopped serving the
     // hidden -fp4 twins on 2026-10-12 and retired glm-5.3-fast on 2026-10-19,
     // began serving the Standard tier next to -fast on 2026-10-22, then added the
-    // Value tier and Amazon Ergo 1.0 Value (2026-12-03)…
-    const served = ["amazon-ergo-1.0-value", "deepseek-v4.1-flash", "deepseek-v4.1-flash-fast", "deepseek-v4.1-flash-value"];
+    // Value tier and Amazon Ergo 1.0 Value (2026-12-03), then DeepSeek V4.1 Flash
+    // Abliterated (Standard and Value) and Amazon Ergo 1.0 Standard (2026-12-11)…
+    const served = ["amazon-ergo-1.0", "amazon-ergo-1.0-value", "deepseek-v4.1-flash", "deepseek-v4.1-flash-abliterated", "deepseek-v4.1-flash-abliterated-value", "deepseek-v4.1-flash-fast", "deepseek-v4.1-flash-value"];
     expect(models.map((m) => m.id).sort()).toEqual(served);
     // …and the provider catalog (what pi's /model lists) is exactly that.
     const effective = buildModels(models as any, customModelsData as any, patchData as any);
