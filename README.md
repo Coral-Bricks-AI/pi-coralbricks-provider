@@ -94,7 +94,8 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 
 | Model | Context | Vision | Reasoning | Input $/M | Cache Read $/M | Cache Write $/M | Output $/M |
 |-------|---------|--------|-----------|-----------|-----------------|------------------|------------|
-| Amazon Ergo 1.0 Value | 1.0M | ❌ | ✅ | $0.60 | $0.02 | $0.60 | $1.80 |
+| Amazon Ergo 1.0 | 1.0M | ❌ | ❌ | $0.80 | $0.02 | $0.80 | $2.40 |
+| Amazon Ergo 1.0 Value | 1.0M | ❌ | ✅ | $0.30 | $0.009 | $0.30 | $0.90 |
 | Deepseek V4.1 Flash Abliterated | 1.0M | ✅ | ❌ | $0.29 | $0.03 | $0.29 | $0.99 |
 | Deepseek V4.1 Flash Abliterated Value | 1.0M | ✅ | ❌ | $0.10 | $0.01 | $0.10 | $0.40 |
 | DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.45 | $0.009 | $0.45 | $1.80 |
