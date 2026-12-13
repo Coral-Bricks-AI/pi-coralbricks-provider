@@ -41,7 +41,7 @@ describe("native Responses stream", () => {
     expect(p.result.api).toBe("openai-responses");
   });
   // Ergo has one effort level (high); every other level clamps onto it.
-  const ONE_RUNG = new Set(["amazon-ergo-1.0-value"]);
+  const ONE_RUNG = new Set(["amazon-ergo-1.0", "amazon-ergo-1.0-value"]);
   it.each(catalog.map(m=>m.id))("maps reasoning off/low/max and clamped medium for %s", async (id) => {
     const ladder = ONE_RUNG.has(id)
       ? [["off","none"],["low","high"],["max","high"],["medium","high"]]

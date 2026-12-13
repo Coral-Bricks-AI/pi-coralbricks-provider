@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.51
+
+- Curate DeepSeek V4.1 Flash Abliterated (`deepseek-v4.1-flash-abliterated`), DeepSeek V4.1 Flash Abliterated Value (`deepseek-v4.1-flash-abliterated-value`) and Amazon Ergo 1.0 Standard (`amazon-ergo-1.0`), which the catalog sync added without reasoning controls. The two Abliterated tiers take the same effort levels and image input as the other DeepSeek tiers. Ergo Standard matches Ergo Value: `off` turns reasoning off, every other level sends `high`, text input only.
+- Fix the release check that blocked 1.0.48 to 1.0.50, so this is the first release on npm since 1.0.47 to carry the three models and Ergo Value's lower price.
+
 ## 1.0.47
 
 - Curate DeepSeek V4.1 Flash Value (`deepseek-v4.1-flash-value`) and Amazon Ergo 1.0 Value (`amazon-ergo-1.0-value`), which the catalog sync added without reasoning controls. DeepSeek Value takes the same effort levels and image input as Standard and Fast. Ergo reasons by default and has one effort level: `off` turns reasoning off, and every other level sends `high`. It takes text input only.
