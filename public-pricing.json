@@ -40,5 +40,17 @@
     "output": 0.57,
     "cacheRead": 0.003,
     "cacheWrite": 0.005
+  },
+  "qwen4-35b-a3b": {
+    "input": 0.054,
+    "output": 0.324,
+    "cacheRead": 0.0027,
+    "cacheWrite": 0.054
+  },
+  "qwen4-35b-a3b-value": {
+    "input": 0.03,
+    "output": 0.18,
+    "cacheRead": 0.0015,
+    "cacheWrite": 0.03
   }
 }

@@ -150,5 +150,137 @@
       "supportsStore": false,
       "maxTokensField": "max_tokens"
     }
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4 35b A3b",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.054,
+      "output": 0.324,
+      "cacheRead": 0.0027,
+      "cacheWrite": 0.054
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b-abliterated",
+    "name": "Qwen4 35b A3b Abliterated",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.04,
+      "output": 0.15,
+      "cacheRead": 0.005,
+      "cacheWrite": 0.04
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b-abliterated-fast",
+    "name": "Qwen4 35b A3b Abliterated Fast",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.07,
+      "output": 0.2625,
+      "cacheRead": 0.00875,
+      "cacheWrite": 0.07
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b-abliterated-value",
+    "name": "Qwen4 35b A3b Abliterated Value",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.03,
+      "output": 0.1125,
+      "cacheRead": 0.00375,
+      "cacheWrite": 0.03
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b-fast",
+    "name": "Qwen4 35b A3b Fast",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.105,
+      "output": 0.63,
+      "cacheRead": 0.005,
+      "cacheWrite": 0.105
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b-value",
+    "name": "Qwen4 35b A3b Value",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.03,
+      "output": 0.18,
+      "cacheRead": 0.0015,
+      "cacheWrite": 0.03
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
   }
 ]
