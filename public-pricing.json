@@ -47,6 +47,30 @@
     "cacheRead": 0.0027,
     "cacheWrite": 0.054
   },
+  "qwen4-35b-a3b-abliterated": {
+    "input": 0.04,
+    "output": 0.15,
+    "cacheRead": 0.005,
+    "cacheWrite": 0.04
+  },
+  "qwen4-35b-a3b-abliterated-fast": {
+    "input": 0.07,
+    "output": 0.2625,
+    "cacheRead": 0.00875,
+    "cacheWrite": 0.07
+  },
+  "qwen4-35b-a3b-abliterated-value": {
+    "input": 0.03,
+    "output": 0.1125,
+    "cacheRead": 0.00375,
+    "cacheWrite": 0.03
+  },
+  "qwen4-35b-a3b-fast": {
+    "input": 0.105,
+    "output": 0.63,
+    "cacheRead": 0.005,
+    "cacheWrite": 0.105
+  },
   "qwen4-35b-a3b-value": {
     "input": 0.03,
     "output": 0.18,
