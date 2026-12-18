@@ -97,10 +97,12 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 | Amazon Ergo 1.0 Standard | 1.0M | ❌ | ✅ | $0.80 | $0.02 | $0.80 | $2.40 |
 | Amazon Ergo 1.0 Value | 1.0M | ❌ | ✅ | $0.30 | $0.009 | $0.30 | $0.90 |
 | DeepSeek V4.1 Flash Abliterated | 1.0M | ✅ | ✅ | $0.29 | $0.03 | $0.29 | $0.99 |
+| Deepseek V4.1 Flash Abliterated Fast | 1.0M | ✅ | ❌ | $0.60 | $0.06 | $0.60 | $1.99 |
 | DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.10 | $0.01 | $0.10 | $0.40 |
 | DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.45 | $0.009 | $0.45 | $1.80 |
 | DeepSeek V4.1 Flash Standard | 1.0M | ✅ | ✅ | $0.19 | $0.008 | $0.19 | $0.60 |
 | DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.005 | $0.003 | $0.005 | $0.57 |
+| Qwen3 Tts | 8K | ❌ | ❌ | $12.86 | — | $12.86 | — |
 | Qwen4 35b A3b | 1.0M | ✅ | ❌ | $0.05 | $0.003 | $0.05 | $0.32 |
 | Qwen4 35b A3b Abliterated | 1.0M | ✅ | ❌ | $0.04 | $0.005 | $0.04 | $0.15 |
 | Qwen4 35b A3b Abliterated Fast | 1.0M | ✅ | ❌ | $0.07 | $0.009 | $0.07 | $0.26 |

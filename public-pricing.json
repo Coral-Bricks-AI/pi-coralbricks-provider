@@ -23,6 +23,12 @@
     "cacheRead": 0.029,
     "cacheWrite": 0.29
   },
+  "deepseek-v4.1-flash-abliterated-fast": {
+    "input": 0.6,
+    "output": 1.99,
+    "cacheRead": 0.06,
+    "cacheWrite": 0.6
+  },
   "deepseek-v4.1-flash-abliterated-value": {
     "input": 0.1,
     "output": 0.4,
@@ -40,6 +46,12 @@
     "output": 0.57,
     "cacheRead": 0.003,
     "cacheWrite": 0.005
+  },
+  "qwen3-tts": {
+    "input": 12.857142,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 12.857142
   },
   "qwen4-35b-a3b": {
     "input": 0.054,
