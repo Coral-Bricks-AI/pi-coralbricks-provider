@@ -323,6 +323,32 @@ function keepUnlistedModels(models, existingModelsMap, authoritative) {
   return kept;
 }
 
+/**
+ * A key's /v1/models lists every model that key may call, which can include one the
+ * public catalog does not list yet (a closed beta, or a model a key was granted early).
+ * This repository, its README and the npm package are public, so a model NEW to
+ * models.json is added only once the public catalog lists it, by its slug or a
+ * deprecated slug. A model models.json already has is kept as before: delisting stays
+ * the API's call. With no catalog to check (it could not be read), no new model is
+ * added on this run. Returns the API models to keep and how many new ones were held
+ * back; the held ids are deliberately not returned, so nothing logs their names.
+ */
+function holdUnpublishedModels(apiModels, existingModelsMap, catalog) {
+  const listed = Array.isArray(catalog)
+    ? new Set(catalog.flatMap((entry) => [entry?.slug, ...(Array.isArray(entry?.deprecatedSlugs) ? entry.deprecatedSlugs : [])])
+      .filter((slug) => typeof slug === 'string' && slug))
+    : null;
+  let held = 0;
+  const models = apiModels.filter((apiModel) => {
+    const id = String(apiModel?.id ?? '');
+    if (Object.hasOwn(existingModelsMap, id)) return true;
+    if (listed?.has(id) || listed?.has(id.replace(/^coralbricks\//, ''))) return true;
+    held += 1;
+    return false;
+  });
+  return { models, held };
+}
+
 // Transform API model → models.json entry
 
 function transformApiModel(apiModel, existingModelsMap) {
@@ -666,13 +692,29 @@ async function main() {
     }
 
     const apiKey = resolveApiKey();
-    const { models: apiModels, authoritative } = await fetchModels(apiKey);
+    const fetched = await fetchModels(apiKey);
+    const { authoritative } = fetched;
+    let apiModels = fetched.models;
 
     // Load existing models.json — source of truth for curated specs
     const existingModels = loadJson(MODELS_JSON_PATH);
     const existingModelsMap = {};
     for (const m of (Array.isArray(existingModels) ? existingModels : [])) {
       existingModelsMap[m.id] = m;
+    }
+
+    // A keyed list can hold models that are not public yet: add a new one only once the
+    // public catalog lists it. The catalog is read once here and reused for the prices.
+    let publicCatalog;
+    if (authoritative) {
+      try {
+        publicCatalog = await fetchPublicCatalog();
+      } catch (error) {
+        console.warn(`⚠ Public catalog unavailable (${error.message}); no new model is added on this run`);
+      }
+      const { models: kept, held } = holdUnpublishedModels(apiModels, existingModelsMap, publicCatalog);
+      if (held > 0) console.warn(`⚠ Held back ${held} model(s) the public catalog does not list yet`);
+      apiModels = kept;
     }
 
     // Transform API models, preserving existing data where available
@@ -706,7 +748,10 @@ async function main() {
     const readmeBase = models;
     const readmeModels = buildModels(readmeBase, Array.isArray(customModels) ? customModels : [], patchData);
     // Reuse the public catalog when it already supplied the model list.
-    const prices = await loadPublicListPricing({ refresh: true, catalog: authoritative ? undefined : apiModels });
+    // A keyed run already read the catalog above; if that read failed, keep the snapshot.
+    const prices = await loadPublicListPricing(authoritative
+      ? (publicCatalog ? { refresh: true, catalog: publicCatalog } : {})
+      : { refresh: true, catalog: apiModels });
     if (applyListPricing(readmeModels, prices, customModels)) {
       readmeModels.sort((a, b) => a.name.localeCompare(b.name));
       updateReadme(readmeModels);
@@ -736,4 +781,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   main();
 }
 
-export { isRetiredUpstream, keepUnlistedModels, updateDeprecatedModels, loadPublicListPricing, applyListPricing };
+export { isRetiredUpstream, keepUnlistedModels, holdUnpublishedModels, updateDeprecatedModels, loadPublicListPricing, applyListPricing };
