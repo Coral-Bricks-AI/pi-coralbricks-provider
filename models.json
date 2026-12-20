@@ -42,6 +42,28 @@
     }
   },
   {
+    "id": "clef-2",
+    "name": "Clef 2",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.216,
+      "output": 0,
+      "cacheRead": 0.216,
+      "cacheWrite": 0.216
+    },
+    "contextWindow": 16384,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
     "id": "deepseek-v4.1-flash",
     "name": "Deepseek V4.1 Flash",
     "reasoning": false,
