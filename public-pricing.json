@@ -12,10 +12,10 @@
     "cacheWrite": 0.3
   },
   "clef-2": {
-    "input": 0.216,
+    "input": 0.06,
     "output": 0,
-    "cacheRead": 0.216,
-    "cacheWrite": 0.216
+    "cacheRead": 0.06,
+    "cacheWrite": 0.06
   },
   "deepseek-v4.1-flash": {
     "input": 0.19,

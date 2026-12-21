@@ -50,10 +50,10 @@
       "image"
     ],
     "cost": {
-      "input": 0.216,
+      "input": 0.06,
       "output": 0,
-      "cacheRead": 0.216,
-      "cacheWrite": 0.216
+      "cacheRead": 0.06,
+      "cacheWrite": 0.06
     },
     "contextWindow": 16384,
     "maxTokens": 32768,

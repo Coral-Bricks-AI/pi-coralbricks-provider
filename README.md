@@ -96,7 +96,7 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 |-------|---------|--------|-----------|-----------|-----------------|------------------|------------|
 | Amazon Ergo 1.0 Standard | 1.0M | ❌ | ✅ | $0.80 | $0.02 | $0.80 | $2.40 |
 | Amazon Ergo 1.0 Value | 1.0M | ❌ | ✅ | $0.30 | $0.009 | $0.30 | $0.90 |
-| Clef 2 | 16K | ✅ | ❌ | $0.22 | $0.22 | $0.22 | — |
+| Clef 2 | 16K | ✅ | ❌ | $0.06 | $0.06 | $0.06 | — |
 | DeepSeek V4.1 Flash Abliterated | 1.0M | ✅ | ✅ | $0.29 | $0.03 | $0.29 | $0.99 |
 | Deepseek V4.1 Flash Abliterated Fast | 1.0M | ✅ | ❌ | $0.60 | $0.06 | $0.60 | $1.99 |
 | DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.10 | $0.01 | $0.10 | $0.40 |
