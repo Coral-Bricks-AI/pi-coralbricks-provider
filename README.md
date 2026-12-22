@@ -110,6 +110,9 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 | Qwen4 35b A3b Abliterated Value | 1.0M | ✅ | ❌ | $0.03 | $0.004 | $0.03 | $0.11 |
 | Qwen4 35b A3b Fast | 1.0M | ✅ | ❌ | $0.10 | $0.005 | $0.10 | $0.63 |
 | Qwen4 35b A3b Value | 1.0M | ✅ | ❌ | $0.03 | $0.002 | $0.03 | $0.18 |
+| Whisper Large V3 Turbo | 448 | ❌ | ❌ | $12.00 | — | $12.00 | — |
+| Whisper Large V3 Turbo Fast | 448 | ❌ | ❌ | $22.50 | — | $22.50 | — |
+| Whisper Large V3 Turbo Value | 448 | ❌ | ❌ | $7.50 | — | $7.50 | — |
 
 *Costs are per million tokens, from Coral's [public catalog](https://www.coralbricks.ai/api/public/models). Cache Read is the price of a cached input token; Cache Write is the full price of a prompt token Coral has not cached yet (input plus the cache-write rate), billed in place of the Input rate. Your key's `/v1/models` rates can differ under organization pricing — the extension syncs those at session start, so pi's cost tracking follows your key, not this table. Prices subject to change.*
 

@@ -94,5 +94,23 @@
     "output": 0.18,
     "cacheRead": 0.0015,
     "cacheWrite": 0.03
+  },
+  "whisper-large-v3-turbo": {
+    "input": 12,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 12
+  },
+  "whisper-large-v3-turbo-fast": {
+    "input": 22.5,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 22.5
+  },
+  "whisper-large-v3-turbo-value": {
+    "input": 7.5,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 7.5
   }
 }
