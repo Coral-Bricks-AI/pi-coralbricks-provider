@@ -49,8 +49,8 @@
   },
   "deepseek-v4.1-flash-value": {
     "input": 0.005,
-    "output": 0.57,
-    "cacheRead": 0.003,
+    "output": 0.22,
+    "cacheRead": 0.00225,
     "cacheWrite": 0.005
   },
   "qwen3-tts": {

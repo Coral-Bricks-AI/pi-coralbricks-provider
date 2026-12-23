@@ -102,7 +102,7 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 | DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.10 | $0.01 | $0.10 | $0.40 |
 | DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.45 | $0.009 | $0.45 | $1.80 |
 | DeepSeek V4.1 Flash Standard | 1.0M | ✅ | ✅ | $0.19 | $0.008 | $0.19 | $0.60 |
-| DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.005 | $0.003 | $0.005 | $0.57 |
+| DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.005 | $0.002 | $0.005 | $0.22 |
 | Qwen3 Tts | 8K | ❌ | ❌ | $12.86 | — | $12.86 | — |
 | Qwen4 35b A3b | 1.0M | ✅ | ❌ | $0.05 | $0.003 | $0.05 | $0.32 |
 | Qwen4 35b A3b Abliterated | 1.0M | ✅ | ❌ | $0.04 | $0.005 | $0.04 | $0.15 |
