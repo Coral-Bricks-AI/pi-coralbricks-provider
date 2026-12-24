@@ -97,13 +97,23 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 | Amazon Ergo 1.0 Standard | 1.0M | ❌ | ✅ | $0.80 | $0.02 | $0.80 | $2.40 |
 | Amazon Ergo 1.0 Value | 1.0M | ❌ | ✅ | $0.30 | $0.009 | $0.30 | $0.90 |
 | Clef 2 | 16K | ✅ | ❌ | $0.06 | $0.06 | $0.06 | — |
+| Cohere Transcribe 2.0 | 512 | ❌ | ❌ | $12.50 | — | $12.50 | — |
+| Cohere Transcribe 2.0 Fast | 512 | ❌ | ❌ | $25.00 | — | $25.00 | — |
+| Cohere Transcribe 2.0 Value | 512 | ❌ | ❌ | $6.25 | — | $6.25 | — |
 | DeepSeek V4.1 Flash Abliterated | 1.0M | ✅ | ✅ | $0.29 | $0.03 | $0.29 | $0.99 |
 | Deepseek V4.1 Flash Abliterated Fast | 1.0M | ✅ | ❌ | $0.60 | $0.06 | $0.60 | $1.99 |
-| DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.10 | $0.01 | $0.10 | $0.40 |
-| DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.45 | $0.009 | $0.45 | $1.80 |
+| DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.09 | $0.003 | $0.09 | $0.38 |
+| DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.33 | $0.006 | $0.33 | $1.30 |
 | DeepSeek V4.1 Flash Standard | 1.0M | ✅ | ✅ | $0.19 | $0.008 | $0.19 | $0.60 |
 | DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.005 | $0.002 | $0.005 | $0.22 |
+| Glm 5.4 Abliterated Value | 1.0M | ✅ | ❌ | $0.40 | $0.07 | $0.40 | $1.26 |
+| Glm 5.4 Value | 1.0M | ✅ | ❌ | $0.28 | $0.05 | $0.28 | $0.88 |
+| Qwen3 Asr 1.7b | 66K | ❌ | ❌ | $3.75 | — | $3.75 | — |
+| Qwen3 Asr 1.7b Fast | 66K | ❌ | ❌ | $7.50 | — | $7.50 | — |
+| Qwen3 Asr 1.7b Value | 66K | ❌ | ❌ | $1.88 | — | $1.88 | — |
 | Qwen3 Tts | 8K | ❌ | ❌ | $12.86 | — | $12.86 | — |
+| Qwen3 Tts Fast | 8K | ❌ | ❌ | $24.11 | — | $24.11 | — |
+| Qwen3 Tts Value | 8K | ❌ | ❌ | $8.04 | — | $8.04 | — |
 | Qwen4 35b A3b | 1.0M | ✅ | ❌ | $0.05 | $0.003 | $0.05 | $0.32 |
 | Qwen4 35b A3b Abliterated | 1.0M | ✅ | ❌ | $0.04 | $0.005 | $0.04 | $0.15 |
 | Qwen4 35b A3b Abliterated Fast | 1.0M | ✅ | ❌ | $0.07 | $0.009 | $0.07 | $0.26 |

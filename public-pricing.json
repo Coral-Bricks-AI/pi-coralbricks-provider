@@ -17,6 +17,24 @@
     "cacheRead": 0.06,
     "cacheWrite": 0.06
   },
+  "cohere-transcribe-2.0": {
+    "input": 12.5,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 12.5
+  },
+  "cohere-transcribe-2.0-fast": {
+    "input": 25,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 25
+  },
+  "cohere-transcribe-2.0-value": {
+    "input": 6.25,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 6.25
+  },
   "deepseek-v4.1-flash": {
     "input": 0.19,
     "output": 0.6,
@@ -36,16 +54,16 @@
     "cacheWrite": 0.6
   },
   "deepseek-v4.1-flash-abliterated-value": {
-    "input": 0.1,
-    "output": 0.4,
-    "cacheRead": 0.013,
-    "cacheWrite": 0.1
+    "input": 0.0938,
+    "output": 0.375,
+    "cacheRead": 0.003,
+    "cacheWrite": 0.0938
   },
   "deepseek-v4.1-flash-fast": {
-    "input": 0.45,
-    "output": 1.8,
-    "cacheRead": 0.009,
-    "cacheWrite": 0.45
+    "input": 0.325,
+    "output": 1.3,
+    "cacheRead": 0.0065,
+    "cacheWrite": 0.325
   },
   "deepseek-v4.1-flash-value": {
     "input": 0.005,
@@ -53,11 +71,53 @@
     "cacheRead": 0.00225,
     "cacheWrite": 0.005
   },
+  "glm-5.4-abliterated-value": {
+    "input": 0.4,
+    "output": 1.26,
+    "cacheRead": 0.074,
+    "cacheWrite": 0.4
+  },
+  "glm-5.4-value": {
+    "input": 0.28,
+    "output": 0.88,
+    "cacheRead": 0.052,
+    "cacheWrite": 0.28
+  },
+  "qwen3-asr-1.7b": {
+    "input": 3.75,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 3.75
+  },
+  "qwen3-asr-1.7b-fast": {
+    "input": 7.5,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 7.5
+  },
+  "qwen3-asr-1.7b-value": {
+    "input": 1.875,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 1.875
+  },
   "qwen3-tts": {
     "input": 12.857142,
     "output": 0,
     "cacheRead": 0,
     "cacheWrite": 12.857142
+  },
+  "qwen3-tts-fast": {
+    "input": 24.107141,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 24.107141
+  },
+  "qwen3-tts-value": {
+    "input": 8.035714,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 8.035714
   },
   "qwen4-35b-a3b": {
     "input": 0.054,

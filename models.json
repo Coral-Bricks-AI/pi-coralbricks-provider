@@ -64,6 +64,69 @@
     }
   },
   {
+    "id": "cohere-transcribe-2.0",
+    "name": "Cohere Transcribe 2.0",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 512,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "cohere-transcribe-2.0-fast",
+    "name": "Cohere Transcribe 2.0 Fast",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 512,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "cohere-transcribe-2.0-value",
+    "name": "Cohere Transcribe 2.0 Value",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 512,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
     "id": "deepseek-v4.1-flash",
     "name": "Deepseek V4.1 Flash",
     "reasoning": false,
@@ -94,10 +157,10 @@
       "image"
     ],
     "cost": {
-      "input": 0.45,
-      "output": 1.8,
-      "cacheRead": 0.009,
-      "cacheWrite": 0.45
+      "input": 0.325,
+      "output": 1.3,
+      "cacheRead": 0.0065,
+      "cacheWrite": 0.325
     },
     "contextWindow": 1048576,
     "maxTokens": 32768,
@@ -160,10 +223,10 @@
       "image"
     ],
     "cost": {
-      "input": 0.1,
-      "output": 0.4,
-      "cacheRead": 0.013,
-      "cacheWrite": 0.1
+      "input": 0.0938,
+      "output": 0.375,
+      "cacheRead": 0.003,
+      "cacheWrite": 0.0938
     },
     "contextWindow": 1048576,
     "maxTokens": 32768,
@@ -196,8 +259,157 @@
     }
   },
   {
+    "id": "glm-5.4-abliterated-value",
+    "name": "Glm 5.4 Abliterated Value",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.4,
+      "output": 1.26,
+      "cacheRead": 0.074,
+      "cacheWrite": 0.4
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "glm-5.4-value",
+    "name": "Glm 5.4 Value",
+    "reasoning": false,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.28,
+      "output": 0.88,
+      "cacheRead": 0.052,
+      "cacheWrite": 0.28
+    },
+    "contextWindow": 1048576,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen3-asr-1.7b",
+    "name": "Qwen3 Asr 1.7b",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 65536,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen3-asr-1.7b-fast",
+    "name": "Qwen3 Asr 1.7b Fast",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 65536,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen3-asr-1.7b-value",
+    "name": "Qwen3 Asr 1.7b Value",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 65536,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
     "id": "qwen3-tts",
     "name": "Qwen3 Tts",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen3-tts-fast",
+    "name": "Qwen3 Tts Fast",
+    "reasoning": false,
+    "input": [
+      "text"
+    ],
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "contextWindow": 8192,
+    "maxTokens": 32768,
+    "compat": {
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "maxTokensField": "max_tokens"
+    }
+  },
+  {
+    "id": "qwen3-tts-value",
+    "name": "Qwen3 Tts Value",
     "reasoning": false,
     "input": [
       "text"
