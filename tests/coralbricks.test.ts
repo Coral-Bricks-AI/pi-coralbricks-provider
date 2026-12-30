@@ -245,8 +245,18 @@ describe("mergeWithEmbedded (live vs curated)", () => {
     expect(merged.thinkingLevelMap).toMatchObject({ off: null, low: null, high: "high", max: null });
     expect(merged.compat).toMatchObject({ supportsStore: false, supportsReasoningEffort: true, thinkingFormat: "openai" });
     // A live row that says nothing keeps the embedded levels.
+    const { thinkingStated: _stated, ...bundled } = live;
     const silent = transformApiModel({ ...v1DeepSeekRow, id: "new-model" })!;
-    expect(mergeWithEmbedded([silent], [live])[0].thinkingLevelMap).toEqual(live.thinkingLevelMap);
+    expect(mergeWithEmbedded([silent], [bundled])[0].thinkingLevelMap).toEqual(live.thinkingLevelMap);
+    // A live row that says the model does not reason clears them.
+    const off = transformApiModel({ ...v1DeepSeekRow, id: "new-model", supports_reasoning: false, reasoning: null })!;
+    const [cleared] = mergeWithEmbedded([off], [bundled]);
+    expect(cleared.reasoning).toBe(false);
+    expect(cleared.thinkingLevelMap).toBeUndefined();
+    expect(cleared.compat?.thinkingFormat).toBeUndefined();
+    expect(cleared.compat?.supportsReasoningEffort).toBeUndefined();
+    expect(cleared.compat?.supportsStore).toBe(false);
+    expect("thinkingStated" in merged || "thinkingStated" in cleared).toBe(false);
   });
 
   it("keeps the curated cache-write rate when a live row omits cache_write_per_m", () => {

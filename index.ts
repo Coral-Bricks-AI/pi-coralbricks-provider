@@ -96,6 +96,8 @@ interface JsonModel {
   };
   /** Curation-only (patch.json): keep a served model out of the catalog. */
   hidden?: boolean;
+  /** Live rows only, dropped by the merge: Coral said whether the model reasons. */
+  thinkingStated?: boolean;
   /**
    * The price of a request sent with `X-Coral-Pricing: cache-optimized`, from
    * /v1/models `pricing_plans.cache_optimized`. Coral lists it only for a key whose
@@ -342,6 +344,7 @@ function transformApiModel(apiModel: any): JsonModel | null {
   };
   const cacheOptimized = apiModel.pricing_plans?.cache_optimized;
   if (cacheOptimized && typeof cacheOptimized === "object") model.cacheOptimizedCost = toCost(cacheOptimized);
+  if (thinking) model.thinkingStated = true;
   if (thinking?.thinkingLevelMap) model.thinkingLevelMap = thinking.thinkingLevelMap;
   model.compat = { ...baseCompat(), ...thinking?.compat };
   return model;
@@ -396,7 +399,7 @@ function mergeWithEmbedded(liveModels: JsonModel[], embeddedModels: JsonModel[])
   const embeddedMap = new Map(embeddedModels.map((m) => [m.id, m]));
   const seen = new Set<string>();
   const result: JsonModel[] = [];
-  for (const liveModel of liveModels) {
+  for (const { thinkingStated, ...liveModel } of liveModels) {
     const embedded = embeddedMap.get(liveModel.id);
     seen.add(liveModel.id);
     if (embedded) {
@@ -404,18 +407,18 @@ function mergeWithEmbedded(liveModels: JsonModel[], embeddedModels: JsonModel[])
       // live cost when the API reports it (non-zero); fall back to embedded when
       // the API is silent (0): a row without a cached-input or cache-write
       // rate reports 0, which keeps the embedded one.
-      // Thinking levels come from the live row when it has them, so a model Coral
-      // changes after this release is right without an update.
+      // Thinking comes from the live row when it states it, on or off, so a model
+      // Coral changes after this release is right without an update.
       // Curation (input/compat/name/maxTokens) still wins via ...embedded, and
       // patch.json wins over both.
       result.push({
         ...liveModel,
         ...embedded,
-        ...(liveModel.thinkingLevelMap
+        ...(thinkingStated
           ? {
               reasoning: liveModel.reasoning,
               thinkingLevelMap: liveModel.thinkingLevelMap,
-              compat: { ...embedded.compat, ...liveModel.compat },
+              compat: { ...embedded.compat, supportsReasoningEffort: undefined, thinkingFormat: undefined, ...liveModel.compat },
             }
           : {}),
         cost: {
