@@ -47,5 +47,68 @@
     "input": ["text"],
     "thinkingLevelMap": { "off": "none", "minimal": null, "low": null, "medium": null, "high": "high", "xhigh": null, "max": null },
     "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "deepseek-v4.1-flash-abliterated-fast": {
+    "name": "DeepSeek V4.1 Flash Abliterated Fast",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "glm-5.4-value": {
+    "name": "GLM 5.4 Value",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "glm-5.4-abliterated-value": {
+    "name": "GLM 5.4 Abliterated Value",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": null, "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b": {
+    "name": "Qwen4 35B A3B Standard",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b-fast": {
+    "name": "Qwen4 35B A3B Fast",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b-value": {
+    "name": "Qwen4 35B A3B Value",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b-abliterated": {
+    "name": "Qwen4 35B A3B Abliterated",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b-abliterated-fast": {
+    "name": "Qwen4 35B A3B Abliterated Fast",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
+  },
+  "qwen4-35b-a3b-abliterated-value": {
+    "name": "Qwen4 35B A3B Abliterated Value",
+    "reasoning": true,
+    "input": ["text", "image"],
+    "thinkingLevelMap": { "off": "none", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": null, "max": "max" },
+    "compat": { "supportsReasoningEffort": true, "thinkingFormat": "openai" }
   }
 }

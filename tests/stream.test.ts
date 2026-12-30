@@ -40,12 +40,17 @@ describe("native Responses stream", () => {
     expect(p.types).toEqual(["start","text_start","text_delta","text_end","done"]);
     expect(p.result.api).toBe("openai-responses");
   });
-  // Ergo has one effort level (high); every other level clamps onto it.
-  const ONE_RUNG = new Set(["amazon-ergo-1.0", "amazon-ergo-1.0-value"]);
-  it.each(catalog.map(m=>m.id))("maps reasoning off/low/max and clamped medium for %s", async (id) => {
-    const ladder = ONE_RUNG.has(id)
-      ? [["off","none"],["low","high"],["max","high"],["medium","high"]]
-      : [["off","none"],["low","low"],["max","max"],["medium","high"]];
+  // What each selection sends, from the model's own levels: a level it lacks moves to the
+  // next one up, else the next one down. Coral lists no medium, so medium becomes high.
+  const LEVELS = ["off","minimal","low","medium","high","xhigh","max"] as const;
+  const sent = (map:any, level:typeof LEVELS[number]) => {
+    const i = LEVELS.indexOf(level);
+    const pick = [...LEVELS.slice(i), ...LEVELS.slice(0,i).reverse()].find(l => typeof map[l] === "string");
+    return map[pick!];
+  };
+  it.each(catalog.filter(m=>m.reasoning).map(m=>m.id))("maps reasoning off/low/max and clamped medium for %s", async (id) => {
+    const map = catalog.find(m=>m.id === id)!.thinkingLevelMap;
+    const ladder = (["off","low","max","medium"] as const).map(level => [level, sent(map, level)]);
     for (const [reasoning,effort] of ladder) {
       const p = await probe(model("openai-responses",id), undefined, {reasoning,maxTokens:128});
       expect(p.payload.reasoning.effort).toBe(effort);
