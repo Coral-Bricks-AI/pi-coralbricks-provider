@@ -292,6 +292,31 @@ function toCost(pricing: any): JsonModel["cost"] {
   };
 }
 
+/** pi's thinking levels above off, lowest first. */
+const THINKING_LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"] as const;
+
+/**
+ * Thinking config from a /v1/models row: `supports_reasoning`, and `reasoning` with
+ * `supported_efforts`, `mandatory` (the model cannot stop reasoning) and `disable`
+ * (what turns it off). Levels Coral does not list are null, which hides them in pi; so
+ * is off for a mandatory model. Undefined when the row does not say, so the caller
+ * keeps what it already has.
+ */
+function thinkingFromApi(apiModel: any): Pick<JsonModel, "reasoning" | "thinkingLevelMap" | "compat"> | undefined {
+  if (apiModel?.supports_reasoning === false) return { reasoning: false };
+  const efforts = apiModel?.reasoning?.supported_efforts;
+  if (apiModel?.supports_reasoning !== true || !Array.isArray(efforts) || efforts.length === 0) return undefined;
+  const { mandatory, disable } = apiModel.reasoning;
+  return {
+    reasoning: true,
+    thinkingLevelMap: {
+      off: mandatory === true ? null : (disable?.reasoning_effort ?? "none"),
+      ...Object.fromEntries(THINKING_LEVELS.map((level) => [level, efforts.includes(level) ? level : null])),
+    },
+    compat: { supportsReasoningEffort: true, thinkingFormat: "openai" },
+  };
+}
+
 /**
  * Transform a Coral /v1/models row. Coral reports per-million USD pricing
  * (input_per_m / output_per_m / cached_input_per_m — the cached-read rate —
@@ -300,13 +325,16 @@ function toCost(pricing: any): JsonModel["cost"] {
  * pi's cacheWrite is the full price of a written token: input + cache_write_per_m.
  * An organization enabled for Cache-optimized also gets `pricing_plans.cache_optimized`
  * with the same fields: the price of a request that sends X-Coral-Pricing.
+ * Rows that are not chat models (speech, transcription, decisions) return null: this
+ * provider registers chat models only.
  */
 function transformApiModel(apiModel: any): JsonModel | null {
-  if (!apiModel?.id) return null;
+  if (!apiModel?.id || apiModel.supports_chat === false) return null;
+  const thinking = thinkingFromApi(apiModel);
   const model: JsonModel = {
     id: apiModel.id,
     name: typeof apiModel.name === "string" && apiModel.name ? apiModel.name : displayName(apiModel.id),
-    reasoning: false,
+    reasoning: thinking?.reasoning ?? false,
     input: apiModel.supports_image_input ? ["text", "image"] : ["text"],
     cost: toCost(apiModel.pricing),
     contextWindow: parseContextWindow(apiModel.context_length),
@@ -314,7 +342,8 @@ function transformApiModel(apiModel: any): JsonModel | null {
   };
   const cacheOptimized = apiModel.pricing_plans?.cache_optimized;
   if (cacheOptimized && typeof cacheOptimized === "object") model.cacheOptimizedCost = toCost(cacheOptimized);
-  model.compat = baseCompat();
+  if (thinking?.thinkingLevelMap) model.thinkingLevelMap = thinking.thinkingLevelMap;
+  model.compat = { ...baseCompat(), ...thinking?.compat };
   return model;
 }
 
@@ -375,10 +404,20 @@ function mergeWithEmbedded(liveModels: JsonModel[], embeddedModels: JsonModel[])
       // live cost when the API reports it (non-zero); fall back to embedded when
       // the API is silent (0): a row without a cached-input or cache-write
       // rate reports 0, which keeps the embedded one.
-      // Curation (reasoning/input/compat/name/thinkingLevelMap/maxTokens) still wins via ...embedded.
+      // Thinking levels come from the live row when it has them, so a model Coral
+      // changes after this release is right without an update.
+      // Curation (input/compat/name/maxTokens) still wins via ...embedded, and
+      // patch.json wins over both.
       result.push({
         ...liveModel,
         ...embedded,
+        ...(liveModel.thinkingLevelMap
+          ? {
+              reasoning: liveModel.reasoning,
+              thinkingLevelMap: liveModel.thinkingLevelMap,
+              compat: { ...embedded.compat, ...liveModel.compat },
+            }
+          : {}),
         cost: {
           input: liveModel.cost.input || embedded.cost.input,
           output: liveModel.cost.output || embedded.cost.output,

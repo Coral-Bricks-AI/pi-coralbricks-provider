@@ -2,7 +2,7 @@
   {
     "id": "amazon-ergo-1.0",
     "name": "Amazon Ergo 1.0",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
@@ -17,13 +17,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": null,
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": null
     }
   },
   {
     "id": "amazon-ergo-1.0-value",
     "name": "Amazon Ergo 1.0 Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text"
     ],
@@ -38,98 +49,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "clef-2",
-    "name": "Clef 2",
-    "reasoning": false,
-    "input": [
-      "text",
-      "image"
-    ],
-    "cost": {
-      "input": 0.06,
-      "output": 0,
-      "cacheRead": 0.06,
-      "cacheWrite": 0.06
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
     },
-    "contextWindow": 16384,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "cohere-transcribe-2.0",
-    "name": "Cohere Transcribe 2.0",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 512,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "cohere-transcribe-2.0-fast",
-    "name": "Cohere Transcribe 2.0 Fast",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 512,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "cohere-transcribe-2.0-value",
-    "name": "Cohere Transcribe 2.0 Value",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 512,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": null,
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": null
     }
   },
   {
     "id": "deepseek-v4.1-flash",
     "name": "Deepseek V4.1 Flash",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -145,35 +82,57 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "deepseek-v4.1-flash-fast",
     "name": "DeepSeek V4.1 Flash",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
     ],
     "cost": {
-      "input": 0.325,
-      "output": 1.3,
-      "cacheRead": 0.0065,
-      "cacheWrite": 0.325
+      "input": 0.01,
+      "output": 1.2,
+      "cacheRead": 0,
+      "cacheWrite": 0.09
     },
     "contextWindow": 1048576,
     "maxTokens": 32768,
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "deepseek-v4.1-flash-abliterated",
     "name": "Deepseek V4.1 Flash Abliterated",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -189,13 +148,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "deepseek-v4.1-flash-abliterated-fast",
     "name": "Deepseek V4.1 Flash Abliterated Fast",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -211,13 +181,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "deepseek-v4.1-flash-abliterated-value",
     "name": "Deepseek V4.1 Flash Abliterated Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -233,13 +214,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "deepseek-v4.1-flash-value",
     "name": "Deepseek V4.1 Flash Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -255,13 +247,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "glm-5.4-abliterated-value",
     "name": "Glm 5.4 Abliterated Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -277,13 +280,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "glm-5.4-value",
     "name": "Glm 5.4 Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -299,139 +313,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-asr-1.7b",
-    "name": "Qwen3 Asr 1.7b",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
     },
-    "contextWindow": 65536,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-asr-1.7b-fast",
-    "name": "Qwen3 Asr 1.7b Fast",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 65536,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-asr-1.7b-value",
-    "name": "Qwen3 Asr 1.7b Value",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 65536,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-tts",
-    "name": "Qwen3 Tts",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 8192,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-tts-fast",
-    "name": "Qwen3 Tts Fast",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 8192,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "qwen3-tts-value",
-    "name": "Qwen3 Tts Value",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 8192,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
+    "thinkingLevelMap": {
+      "off": null,
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b",
     "name": "Qwen4 35b A3b",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -447,13 +346,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b-abliterated",
     "name": "Qwen4 35b A3b Abliterated",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -469,13 +379,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b-abliterated-fast",
     "name": "Qwen4 35b A3b Abliterated Fast",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -491,13 +412,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b-abliterated-value",
     "name": "Qwen4 35b A3b Abliterated Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -513,13 +445,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b-fast",
     "name": "Qwen4 35b A3b Fast",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -535,13 +478,24 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
+    },
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   },
   {
     "id": "qwen4-35b-a3b-value",
     "name": "Qwen4 35b A3b Value",
-    "reasoning": false,
+    "reasoning": true,
     "input": [
       "text",
       "image"
@@ -557,70 +511,18 @@
     "compat": {
       "supportsDeveloperRole": false,
       "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "whisper-large-v3-turbo",
-    "name": "Whisper Large V3 Turbo",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true,
+      "thinkingFormat": "openai"
     },
-    "contextWindow": 448,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "whisper-large-v3-turbo-fast",
-    "name": "Whisper Large V3 Turbo Fast",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 448,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
-    }
-  },
-  {
-    "id": "whisper-large-v3-turbo-value",
-    "name": "Whisper Large V3 Turbo Value",
-    "reasoning": false,
-    "input": [
-      "text"
-    ],
-    "cost": {
-      "input": 0,
-      "output": 0,
-      "cacheRead": 0,
-      "cacheWrite": 0
-    },
-    "contextWindow": 448,
-    "maxTokens": 32768,
-    "compat": {
-      "supportsDeveloperRole": false,
-      "supportsStore": false,
-      "maxTokensField": "max_tokens"
+    "thinkingLevelMap": {
+      "off": "none",
+      "minimal": null,
+      "low": "low",
+      "medium": null,
+      "high": "high",
+      "xhigh": null,
+      "max": "max"
     }
   }
 ]

@@ -3,7 +3,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-import { isRetiredUpstream, keepUnlistedModels, updateDeprecatedModels } from "../scripts/update-models.js";
+import { isChatModel, isRetiredUpstream, keepUnlistedModels, transformApiModel as syncApiModel, updateDeprecatedModels } from "../scripts/update-models.js";
 
 const realFetch = globalThis.fetch;
 const dirs: string[] = [];
@@ -159,5 +159,27 @@ describe("isRetiredUpstream", () => {
   it("never probes without a key", async () => {
     globalThis.fetch = (async () => { throw new Error("must not be called"); }) as unknown as typeof fetch;
     expect(await isRetiredUpstream("retired-model", undefined)).toBe(false);
+  });
+});
+
+describe("sync rows", () => {
+  it("keeps chat models only, from /v1/models or the public catalog", () => {
+    expect(isChatModel({ id: "a", supports_chat: true })).toBe(true);
+    expect(isChatModel({ id: "a" })).toBe(true);
+    expect(isChatModel({ id: "a", supports_chat: false })).toBe(false);
+    expect(isChatModel({ slug: "a", type: "chat" })).toBe(true);
+    expect(isChatModel({ slug: "a", type: "speech" })).toBe(false);
+  });
+
+  it("refreshes a known model's thinking levels from the row, and keeps them when it says nothing", () => {
+    const row = { id: "known", context_length: 131072, pricing: {}, supports_reasoning: true,
+      reasoning: { disable: null, mandatory: true, supported_efforts: ["low", "high", "max"] } };
+    const known = { ...model("known"), reasoning: false, compat: { supportsStore: false } };
+    const synced: any = syncApiModel(row, { known });
+    expect(synced.reasoning).toBe(true);
+    expect(synced.thinkingLevelMap).toEqual({ off: null, minimal: null, low: "low", medium: null, high: "high", xhigh: null, max: "max" });
+    expect(synced.compat).toEqual({ supportsStore: false, supportsReasoningEffort: true, thinkingFormat: "openai" });
+    const { supports_reasoning: _s, reasoning: _r, ...silent } = row;
+    expect((syncApiModel(silent, { known: synced }) as any).thinkingLevelMap).toEqual(synced.thinkingLevelMap);
   });
 });

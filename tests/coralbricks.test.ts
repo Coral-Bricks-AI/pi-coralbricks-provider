@@ -121,6 +121,32 @@ describe("transformApiModel (/v1/models rows)", () => {
     expect(glm.cost).toEqual({ input: 1.25, output: 4.4, cacheRead: 0.25, cacheWrite: 1.25 });
   });
 
+  it("reads thinking levels from the row, and hides off for a model that always reasons", () => {
+    const row = { ...v1DeepSeekRow, supports_reasoning: true };
+    const optional = transformApiModel({ ...row,
+      reasoning: { default_effort: "low", disable: { reasoning_effort: "none" }, mandatory: false, supported_efforts: ["low", "high", "max"] } })!;
+    expect(optional.reasoning).toBe(true);
+    expect(optional.thinkingLevelMap).toEqual({ off: "none", minimal: null, low: "low", medium: null, high: "high", xhigh: null, max: "max" });
+    expect(optional.compat).toEqual({ supportsStore: false, supportsDeveloperRole: false, maxTokensField: "max_tokens", supportsReasoningEffort: true, thinkingFormat: "openai" });
+
+    const always = transformApiModel({ ...row,
+      reasoning: { default_effort: "max", disable: null, mandatory: true, supported_efforts: ["low", "high", "max"] } })!;
+    expect(always.thinkingLevelMap).toMatchObject({ off: null, low: "low", high: "high", max: "max" });
+  });
+
+  it("registers no thinking for a row that has none or does not say", () => {
+    for (const extra of [{}, { supports_reasoning: false, reasoning: null }, { supports_reasoning: true }, { supports_reasoning: true, reasoning: { supported_efforts: [] } }]) {
+      const m = transformApiModel({ ...v1DeepSeekRow, ...extra })!;
+      expect(m.reasoning).toBe(false);
+      expect(m.thinkingLevelMap).toBeUndefined();
+      expect(m.compat?.thinkingFormat).toBeUndefined();
+    }
+  });
+
+  it("skips rows that are not chat models", () => {
+    expect(transformApiModel({ ...v1DeepSeekRow, id: "some-tts", supports_chat: false })).toBeNull();
+  });
+
   it("returns null for rows without an id", () => {
     expect(transformApiModel(null)).toBeNull();
     expect(transformApiModel({})).toBeNull();
@@ -208,6 +234,21 @@ describe("mergeWithEmbedded (live vs curated)", () => {
     expect(deepseek.input).toEqual(["text", "image"]);
   });
 
+  it("takes thinking levels from the live row over an embedded model that has none", () => {
+    // A model released after this package: embedded without thinking, no patch.json entry.
+    const embedded = { ...transformApiModel({ ...v1DeepSeekRow, id: "new-model" })!, name: "Curated Name" };
+    const live = transformApiModel({ ...v1DeepSeekRow, id: "new-model", supports_reasoning: true,
+      reasoning: { disable: null, mandatory: true, supported_efforts: ["high"] } })!;
+    const [merged] = buildModels(mergeWithEmbedded([live], [embedded]), [], {});
+    expect(merged.name).toBe("Curated Name");
+    expect(merged.reasoning).toBe(true);
+    expect(merged.thinkingLevelMap).toMatchObject({ off: null, low: null, high: "high", max: null });
+    expect(merged.compat).toMatchObject({ supportsStore: false, supportsReasoningEffort: true, thinkingFormat: "openai" });
+    // A live row that says nothing keeps the embedded levels.
+    const silent = transformApiModel({ ...v1DeepSeekRow, id: "new-model" })!;
+    expect(mergeWithEmbedded([silent], [live])[0].thinkingLevelMap).toEqual(live.thinkingLevelMap);
+  });
+
   it("keeps the curated cache-write rate when a live row omits cache_write_per_m", () => {
     const { cache_write_per_m: _omitted, ...pricing } = v1DeepSeekRow.pricing;
     const live = transformApiModel({ ...v1DeepSeekRow, id: "deepseek-v4.1-flash-fast", pricing: { ...pricing, input_per_m: 0.01, output_per_m: 1.2 } })!;
@@ -271,18 +312,24 @@ describe("embedded model catalog invariants", () => {
     }
   });
 
-  it("offers the canonical model slugs", () => {
-    // models.json mirrors the per-key /v1/models set. Coral stopped serving the
-    // hidden -fp4 twins on 2026-10-12 and retired glm-5.3-fast on 2026-10-19,
-    // began serving the Standard tier next to -fast on 2026-10-22, then added the
-    // Value tier and Amazon Ergo 1.0 Value (2026-12-03), then DeepSeek V4.1 Flash
-    // Abliterated (Standard and Value) and Amazon Ergo 1.0 Standard (2026-12-11)…
-    const served = ["amazon-ergo-1.0", "amazon-ergo-1.0-value", "deepseek-v4.1-flash", "deepseek-v4.1-flash-abliterated", "deepseek-v4.1-flash-abliterated-value", "deepseek-v4.1-flash-fast", "deepseek-v4.1-flash-value"];
-    expect(models.map((m) => m.id).sort()).toEqual(served);
-    // …and the provider catalog (what pi's /model lists) is exactly that.
+  it("offers every model models.json carries, and only those", () => {
+    // models.json is synced from Coral daily, so no id list is pinned here: a model
+    // Coral adds or retires must not fail the release that carries it.
     const effective = buildModels(models as any, customModelsData as any, patchData as any);
-    expect(effective.map((m) => m.id).sort()).toEqual(served);
+    const hidden = Object.entries(patchData as Record<string, any>).filter(([, entry]) => entry.hidden).map(([id]) => id);
+    const expected = [...models, ...deprecatedModels].map((m) => m.id).filter((id) => !hidden.includes(id));
+    expect(effective.map((m) => m.id).sort()).toEqual(expected.sort());
     expect(effective.every((m) => (m as { hidden?: boolean }).hidden === undefined)).toBe(true);
+  });
+
+  it("maps GLM 5.4 thinking levels, with no off", () => {
+    const byId = Object.fromEntries(buildModels(models as any, [], patchData as any).map((m) => [m.id, m]));
+    for (const id of ["glm-5.4-value", "glm-5.4-abliterated-value"]) {
+      if (!byId[id]) continue; // Coral no longer serves it
+      expect(byId[id].reasoning).toBe(true);
+      expect(byId[id].thinkingLevelMap).toEqual({ off: null, minimal: null, low: "low", medium: null, high: "high", xhigh: null, max: "max" });
+      expect(byId[id].compat).toMatchObject({ supportsReasoningEffort: true, thinkingFormat: "openai" });
+    }
   });
 
   it("gives every DeepSeek slug the reasoning settings its legacy -fp4 id carried", () => {
@@ -357,12 +404,14 @@ describe("embedded model catalog invariants", () => {
     if (glm52) expect(glm52.cost).toMatchObject({ input: 1.12, output: 4.4 });
   });
 
-  it("gives every effective model reasoning config after patch.json", () => {
+  it("gives every reasoning model its thinking config after patch.json", () => {
     const effective = buildModels(modelsData as any, customModelsData as any, patchData as any);
     for (const m of effective) {
-      expect(m.reasoning).toBe(true);
-      expect(m.thinkingLevelMap).toBeDefined();
-      expect(m.compat?.thinkingFormat).toBeDefined();
+      if (m.reasoning) {
+        expect(m.thinkingLevelMap).toBeDefined();
+        expect(Object.values(m.thinkingLevelMap!).some((level) => level !== null && level !== "none")).toBe(true);
+        expect(m.compat?.thinkingFormat).toBeDefined();
+      }
       expect(m.compat?.supportsStore).toBe(false);
       expect(m.compat?.supportsDeveloperRole).toBe(false);
     }
@@ -406,16 +455,6 @@ describe("embedded model catalog invariants", () => {
     // The -fast API rows omit supports_image_input, so patch.json supplies it.
     const byId = Object.fromEntries(buildModels(models as any, [], patchData as any).map((m) => [m.id, m]));
     expect(byId["deepseek-v4.1-flash-fast"].input).toContain("image");
-  });
-
-  it("curates every live model via patch.json, and nothing else", () => {
-    // Coral's rows carry no reasoning or display name, so every id in
-    // models.json needs a patch entry; an entry for a model Coral no longer
-    // serves is dead. update-models.js drops delisted hidden models at once, so
-    // the -fp4 twins' entries went with them.
-    expect(Object.keys(patchData).sort()).toEqual(modelsData.map((m) => m.id).sort());
-    expect(customModelsData).toEqual([]);
-    expect(Object.values(patchData as Record<string, any>).filter((entry) => entry.hidden === true)).toEqual([]);
   });
 });
 

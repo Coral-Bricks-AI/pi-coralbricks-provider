@@ -24,8 +24,9 @@
  * it never delists one (see keepUnlistedModels).
  *
  * models.json is the source of truth for curated specs — the script preserves
- * existing data and only adds new models with API-derived defaults.
- * Curate models.json manually after new model discovery.
+ * existing data and only adds new models with API-derived defaults. Thinking levels
+ * are the exception: they follow /v1/models (supports_reasoning, reasoning) on every run.
+ * Only chat models are kept.
  *
  * patch.json and custom-models.json are applied at runtime by the provider.
  * They are NOT baked into models.json, but ARE used to generate the README table.
@@ -351,14 +352,42 @@ function holdUnpublishedModels(apiModels, existingModelsMap, catalog) {
 
 // Transform API model → models.json entry
 
+// pi's thinking levels above off, lowest first.
+const THINKING_LEVELS = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+
+/** Thinking config from a /v1/models row (mirrors thinkingFromApi in index.ts). */
+function thinkingFromApi(apiModel) {
+  if (apiModel?.supports_reasoning === false) return { reasoning: false };
+  const efforts = apiModel?.reasoning?.supported_efforts;
+  if (apiModel?.supports_reasoning !== true || !Array.isArray(efforts) || efforts.length === 0) return undefined;
+  const { mandatory, disable } = apiModel.reasoning;
+  return {
+    reasoning: true,
+    thinkingLevelMap: {
+      off: mandatory === true ? null : (disable?.reasoning_effort ?? 'none'),
+      ...Object.fromEntries(THINKING_LEVELS.map((level) => [level, efforts.includes(level) ? level : null])),
+    },
+    compat: { supportsReasoningEffort: true, thinkingFormat: 'openai' },
+  };
+}
+
+/**
+ * This provider registers chat models only. /v1/models marks the others (speech,
+ * transcription, decisions) `supports_chat: false`; the public catalog gives a `type`.
+ */
+function isChatModel(row) {
+  return row?.supports_chat !== false && (row?.type === undefined || row.type === 'chat');
+}
+
 function transformApiModel(apiModel, existingModelsMap) {
   const id = apiModel.id;
   const pricing = apiModel.pricing || {};
   const input = apiModel.supports_image_input ? ['text', 'image'] : ['text'];
   const contextWindow = parseContextWindow(apiModel.context_length);
   const maxTokens = DEFAULT_MAX_TOKENS[id] ?? FALLBACK_MAX_TOKENS;
+  const thinking = thinkingFromApi(apiModel);
 
-  // Preserve existing curated data (pricing, reasoning, compat, etc.)
+  // Preserve existing curated data (name, compat, maxTokens, etc.)
   if (existingModelsMap[id]) {
     const existing = { ...existingModelsMap[id] };
     if (contextWindow) existing.contextWindow = contextWindow;
@@ -370,6 +399,12 @@ function transformApiModel(apiModel, existingModelsMap) {
       existing.cost.cacheWrite = writtenTokenCost(existing.cost.input, pricing.cache_write_per_m);
     }
     existing.input = input;
+    if (thinking) {
+      existing.reasoning = thinking.reasoning;
+      if (thinking.thinkingLevelMap) existing.thinkingLevelMap = thinking.thinkingLevelMap;
+      else delete existing.thinkingLevelMap;
+      existing.compat = { ...existing.compat, ...thinking.compat };
+    }
     return existing;
   }
 
@@ -377,7 +412,7 @@ function transformApiModel(apiModel, existingModelsMap) {
   return {
     id,
     name: apiModel.name || generateDisplayName(id),
-    reasoning: false,
+    reasoning: thinking?.reasoning ?? false,
     input,
     cost: {
       input: toNumber(pricing.input_per_m),
@@ -387,10 +422,12 @@ function transformApiModel(apiModel, existingModelsMap) {
     },
     contextWindow,
     maxTokens,
+    ...(thinking?.thinkingLevelMap ? { thinkingLevelMap: thinking.thinkingLevelMap } : {}),
     compat: {
       supportsDeveloperRole: false,
       supportsStore: false,
       maxTokensField: 'max_tokens',
+      ...thinking?.compat,
     },
   };
 }
@@ -694,13 +731,14 @@ async function main() {
     const apiKey = resolveApiKey();
     const fetched = await fetchModels(apiKey);
     const { authoritative } = fetched;
-    let apiModels = fetched.models;
+    let apiModels = fetched.models.filter(isChatModel);
+    const nonChatIds = fetched.models.filter((m) => !isChatModel(m)).map((m) => m.id ?? m.slug);
 
     // Load existing models.json — source of truth for curated specs
     const existingModels = loadJson(MODELS_JSON_PATH);
     const existingModelsMap = {};
     for (const m of (Array.isArray(existingModels) ? existingModels : [])) {
-      existingModelsMap[m.id] = m;
+      if (!nonChatIds.includes(m.id)) existingModelsMap[m.id] = m;
     }
 
     // A keyed list can hold models that are not public yet: add a new one only once the
@@ -737,7 +775,12 @@ async function main() {
     // Save models.json (pure API output, no patch/custom baked in)
     // Move delisted models to deprecated-models.json BEFORE models.json is overwritten
     const patchData = loadJson(PATCH_JSON_PATH);
-    const hiddenIds = new Set(Object.entries(patchData).filter(([, entry]) => entry && entry.hidden === true).map(([id]) => id));
+    // Non-chat ids are dropped the same way as hidden ones: neither belongs in /model,
+    // so neither gets a grace period.
+    const hiddenIds = new Set([
+      ...Object.entries(patchData).filter(([, entry]) => entry && entry.hidden === true).map(([id]) => id),
+      ...nonChatIds,
+    ]);
     await updateDeprecatedModels(MODELS_JSON_PATH, models, apiKey, hiddenIds);
     saveJson(MODELS_JSON_PATH, models);
 
@@ -767,7 +810,9 @@ async function main() {
     console.log(`Total models: ${models.length}`);
     console.log(`Reasoning models: ${models.filter((m) => m.reasoning).length}`);
     console.log(`Vision models: ${models.filter((m) => m.input.includes('image')).length}`);
-    if (added.length > 0) console.log(`New models: ${added.join(', ')} — curate models.json manually`);
+    if (added.length > 0) console.log(`New models: ${added.join(', ')} — add a display name in patch.json`);
+    const unserved = Object.keys(patchData).filter((id) => !newIds.has(id));
+    if (unserved.length > 0) console.log(`patch.json entries for models Coral no longer lists: ${unserved.join(', ')}`);
     if (removed.length > 0) console.log(`Removed models: ${removed.join(', ')}`);
   } catch (error) {
     console.error('Error:', error.message);
@@ -781,4 +826,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   main();
 }
 
-export { isRetiredUpstream, keepUnlistedModels, holdUnpublishedModels, updateDeprecatedModels, loadPublicListPricing, applyListPricing };
+export { isRetiredUpstream, keepUnlistedModels, holdUnpublishedModels, isChatModel, thinkingFromApi, transformApiModel, updateDeprecatedModels, loadPublicListPricing, applyListPricing };
