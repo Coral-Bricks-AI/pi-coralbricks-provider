@@ -207,9 +207,12 @@ Cache-optimized.
 
 Turn it on or off whenever you need to:
 
-- **`ctrl+alt+c`** toggles it from the editor. Pi's `keybindings.json` does not
-  cover extension shortcuts, so set `"cacheOptimizedShortcut"` in
-  `coralbricks.json` to use another key, or `null` for none, then `/reload`.
+- **`ctrl+alt+c`** toggles it from the editor.
+  If you also use `pi-copy-code`, both extensions can claim `ctrl+alt+c`.
+  To keep it for copying code, set `"cacheOptimizedShortcut": null` in
+  `~/.pi/agent/extensions/coralbricks.json` and run `/reload`. You can also
+  assign CoralBricks a different shortcut in that file. Pi's
+  `keybindings.json` does not control extension shortcuts.
 - **`/coralbricks-settings`** has a *Cache-optimized pricing* row; GUI/RPC
   clients are asked after the API surface.
 - **`/coralbricks-settings cache-optimized [on|off|toggle]`** sets it without a
