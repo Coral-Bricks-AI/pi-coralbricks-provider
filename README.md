@@ -97,9 +97,9 @@ The copies find each other through a process-global registry (`Symbol.for("pi-co
 | DeepSeek V4.1 Flash Abliterated | 1.0M | ✅ | ✅ | $0.29 | $0.03 | $0.29 | $0.99 |
 | DeepSeek V4.1 Flash Abliterated Fast | 1.0M | ✅ | ✅ | $0.60 | $0.06 | $0.60 | $1.99 |
 | DeepSeek V4.1 Flash Abliterated Value | 1.0M | ✅ | ✅ | $0.09 | $0.003 | $0.09 | $0.38 |
-| DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.33 | $0.006 | $0.33 | $1.30 |
-| DeepSeek V4.1 Flash Standard | 1.0M | ✅ | ✅ | $0.19 | $0.008 | $0.19 | $0.60 |
-| DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.005 | $0.002 | $0.005 | $0.22 |
+| DeepSeek V4.1 Flash Fast | 1.0M | ✅ | ✅ | $0.22 | $0.004 | $0.22 | $0.90 |
+| DeepSeek V4.1 Flash Standard | 1.0M | ✅ | ✅ | $0.10 | $0.002 | $0.10 | $0.40 |
+| DeepSeek V4.1 Flash Value | 1.0M | ✅ | ✅ | $0.004 | $0.002 | $0.004 | $0.16 |
 | GLM 5.4 Abliterated Value | 1.0M | ✅ | ✅ | $0.40 | $0.07 | $0.40 | $1.26 |
 | GLM 5.4 Value | 1.0M | ✅ | ✅ | $0.28 | $0.05 | $0.28 | $0.88 |
 | Qwen4 35B A3B Abliterated | 1.0M | ✅ | ✅ | $0.04 | $0.005 | $0.04 | $0.15 |
